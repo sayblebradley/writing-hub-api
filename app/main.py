@@ -1,8 +1,11 @@
-from flask import Blueprint
+from flask import Blueprint, jsonify
 
 main_bp = Blueprint("main", __name__)
 
-
-@main_bp.get("/")
+@main_bp.route("/")
 def index():
-    return {"status": "ok"}
+    return jsonify({"status": "ok"}), 200
+
+@main_bp.route("/health")
+def health():
+    return jsonify({"status": "ok"}), 200
