@@ -1,47 +1,22 @@
 # Writing Hub API
 
-Backend API project using Flask.
+Backend API project built with Flask, SQLAlchemy, and JWT authentication.
 
-## Setup
+## Running with Docker Compose
 
-1. Create and activate a virtual environment:
-
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-## Environment variables
-
-1. Copy the example env file:
-
+1. Copy `.env.example` to `.env`:
    ```bash
    cp .env.example .env
    ```
-
-2. Edit `.env` and fill in the required values for your local setup.
-## Migrations
-
-1. Initialize the migration directory (first time only):
-
+2. Build and start the web service and database:
    ```bash
-   flask db init
+   docker compose up --build -d
    ```
-
-2. Generate a migration after model changes:
-
+3. Run database migrations:
    ```bash
-   flask db migrate -m "describe changes"
+   docker compose exec web flask db upgrade
    ```
-
-3. Apply migrations to the database:
-
+4. Verify health:
    ```bash
-   flask db upgrade
+   curl -i http://localhost:8000/health
    ```
